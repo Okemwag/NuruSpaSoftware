@@ -18,4 +18,3 @@ interface AuditEntryRepository {
 interface SecurityEventRepository {
     fun append(event: SecurityEventRecord): SecurityEventRecord
 }
-

@@ -17,10 +17,18 @@ import java.util.UUID
 interface OutboxRepository {
     fun append(message: OutboxMessageRecord): OutboxMessageRecord
 
-    fun findPending(limit: Int, now: Instant): List<OutboxMessageRecord>
+    fun findPending(
+        limit: Int,
+        now: Instant,
+    ): List<OutboxMessageRecord>
 
-    fun markPublished(id: UUID, publishedAt: Instant)
+    fun markPublished(
+        id: UUID,
+        publishedAt: Instant,
+    )
 
-    fun markFailed(id: UUID, nextAttemptAt: Instant)
+    fun markFailed(
+        id: UUID,
+        nextAttemptAt: Instant,
+    )
 }
-

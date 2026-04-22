@@ -38,4 +38,3 @@ interface SubscriptionInvoiceRepository {
 
     fun findByTenantId(tenantId: UUID): List<SubscriptionInvoiceRecord>
 }
-

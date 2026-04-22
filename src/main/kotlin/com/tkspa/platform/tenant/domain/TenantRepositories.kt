@@ -37,4 +37,3 @@ interface TenantSettingsRepository {
 
     fun findByTenantId(tenantId: UUID): TenantSettingsRecord?
 }
-

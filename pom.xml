@@ -327,6 +327,14 @@
 				<configuration>
 					<excludes>
 						<exclude>com/tkspa/platform/**/*Module*</exclude>
+						<exclude>com/tkspa/platform/**/*Package*</exclude>
+						<exclude>com/tkspa/platform/**/*Contracts*</exclude>
+						<exclude>com/tkspa/platform/**/*UseCases*</exclude>
+						<exclude>com/tkspa/platform/**/*Repositories*</exclude>
+						<exclude>com/tkspa/platform/**/*Repository*</exclude>
+						<exclude>com/tkspa/platform/**/*Models*</exclude>
+						<exclude>com/tkspa/platform/**/*Jdbc*</exclude>
+						<exclude>com/tkspa/platform/common/domain/DomainValidation*</exclude>
 						<exclude>com/tkspa/platform/BootstrapApplication*</exclude>
 					</excludes>
 				</configuration>

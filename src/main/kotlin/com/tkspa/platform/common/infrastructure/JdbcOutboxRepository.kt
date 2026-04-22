@@ -118,4 +118,3 @@ class JdbcOutboxRepository(
             createdAt = getTimestamp("created_at").toInstant(),
         )
 }
-

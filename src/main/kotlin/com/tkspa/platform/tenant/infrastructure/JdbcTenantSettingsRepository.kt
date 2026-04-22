@@ -62,4 +62,3 @@ class JdbcTenantSettingsRepository(
             version = getLong("version"),
         )
 }
-

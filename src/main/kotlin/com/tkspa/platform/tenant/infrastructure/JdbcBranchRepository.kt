@@ -81,4 +81,3 @@ class JdbcBranchRepository(
             version = getLong("version"),
         )
 }
-

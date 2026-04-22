@@ -26,4 +26,3 @@ interface TenantBrandingRepository {
 
     fun findByTenantId(tenantId: UUID): TenantBrandingRecord?
 }
-
