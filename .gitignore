@@ -1,0 +1,118 @@
+# Project generated docs
+HELP.md
+
+# Build outputs
+target/
+build/
+out/
+dist/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.log
+
+# Keep nested source build folders if they are ever intentionally added
+!**/src/main/**/target/
+!**/src/test/**/target/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+.mvn/wrapper/MavenWrapperDownloader.java
+release.properties
+dependency-reduced-pom.xml
+
+# Test and coverage output
+surefire-reports/
+failsafe-reports/
+coverage/
+*.exec
+*.lcov
+jacoco.exec
+
+# Runtime files
+logs/
+*.pid
+*.seed
+*.pid.lock
+*.stackdump
+hs_err_pid*
+replay_pid*
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+secrets/
+private/
+
+# Docker and local volume data
+docker-compose.override.yml
+compose.override.yml
+.docker/
+.docker-data/
+volumes/
+data/
+tmp/
+temp/
+
+# Kotlin / Java tooling
+.kotlin/
+.gradle/
+
+# IDEs
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Archives and generated packages
+*.7z
+*.dmg
+*.gz
+*.iso
+*.rar
+*.tar
+*.tgz
+*.zip
+
+# Local scratch
+scratch/
+.cache/

@@ -1,0 +1,15 @@
+.git
+.github
+.idea
+.vscode
+target
+build
+*.iml
+*.ipr
+*.iws
+.DS_Store
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+README.local.md

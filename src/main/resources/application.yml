@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: tkspa-platform
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/nuru}
+    username: ${SPRING_DATASOURCE_USERNAME:nuru}
+    password: ${SPRING_DATASOURCE_PASSWORD:nuru}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:nuru}
+    password: ${SPRING_RABBITMQ_PASSWORD:nuru}
+    virtual-host: ${SPRING_RABBITMQ_VIRTUAL_HOST:nuru}
+  flyway:
+    enabled: true
+  docker:
+    compose:
+      enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: TK Spa Platform
+    description: Multi-tenant beauty and spa SaaS platform.
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+nuru:
+  oidc:
+    issuer-uri: ${NURU_OIDC_ISSUER_URI:http://keycloak:8080/realms/nuru}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: ci
+  flyway:
+    clean-disabled: true
