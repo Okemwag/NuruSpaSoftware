@@ -1,6 +1,6 @@
-# Nuru
+# Nuru Backend
 
-Nuru is a multi-tenant, multi-branch Beauty and Spa SaaS platform built with Kotlin, Spring Boot, PostgreSQL, Redis, RabbitMQ, and Keycloak.
+Nuru is a multi-tenant, multi-branch Beauty and Spa SaaS backend built with Kotlin, Spring Boot, PostgreSQL, Redis, RabbitMQ, and Keycloak.
 
 The long-lived product and architecture guardrails live in [AGENTS.md](AGENTS.md). Treat that file as the development contract for future implementation work.
 
@@ -62,20 +62,32 @@ make format
 make lint
 make test
 make verify
+make check
 make docker-config
 make docker-build
 make down
 make destroy
 ```
 
-## Repository Structure
+## Backend Structure
 
 ```text
-src/main/kotlin/com/thespa/nuru
+src/main/kotlin/com/tkspa/platform
+src/main/kotlin/com/tkspa/platform/{platform,identity,tenant,subscription,booking,...}
 src/main/resources/db/migration
 docker/app
 docker/postgres
 .github/workflows
 ```
 
+This repository is backend-only. The client application will live in a separate repository.
+
 The backend should remain a modular monolith with clear package/module boundaries as described in [AGENTS.md](AGENTS.md).
+
+## Documentation
+
+- [Security Policy](SECURITY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Local Development](docs/operations/local-development.md)
+- [Hardening Phases](docs/operations/hardening-phases.md)
+- [Architecture Decisions](docs/adr)

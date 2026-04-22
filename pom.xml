@@ -15,10 +15,15 @@
 	<description>Multi-tenant beauty and spa SaaS platform backend.</description>
 	<url/>
 	<licenses>
-		<license/>
+		<license>
+			<name>Proprietary and Confidential</name>
+			<distribution>repo</distribution>
+		</license>
 	</licenses>
 	<developers>
-		<developer/>
+		<developer>
+			<name>Okemwag</name>
+		</developer>
 	</developers>
 	<scm>
 		<connection/>
@@ -288,8 +293,10 @@
 						<format>
 							<includes>
 								<include>*.md</include>
+								<include>docs/**/*.md</include>
 								<include>.github/**/*.yml</include>
 								<include>.github/**/*.yaml</include>
+								<include>.github/**/*.md</include>
 							</includes>
 							<trimTrailingWhitespace/>
 							<endWithNewline/>

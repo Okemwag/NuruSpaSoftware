@@ -29,6 +29,9 @@ test: ## Run tests.
 verify: ## Run the full Maven verification lifecycle.
 	$(MVNW) verify
 
+.PHONY: check
+check: lint test docker-config ## Run the standard local quality gate.
+
 .PHONY: package
 package: ## Build the application jar without running tests.
 	$(MVNW) -DskipTests package
@@ -64,3 +67,7 @@ destroy: ## Stop containers and remove local volumes.
 .PHONY: logs
 logs: ## Follow application and infrastructure logs.
 	$(COMPOSE) logs -f --tail=200
+
+.PHONY: ps
+ps: ## Show local Compose service status.
+	$(COMPOSE) ps

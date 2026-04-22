@@ -13,8 +13,7 @@ Run before opening a pull request:
 
 ```bash
 make format
-make verify
-make docker-config
+make check
 ```
 
 ## Commit and PR Expectations
