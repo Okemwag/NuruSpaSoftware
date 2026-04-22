@@ -26,14 +26,6 @@ class TenantContextFilter(
     @Value("\${tkspa.platform.base-domain:tkspa.com}")
     private val baseDomain: String,
 ) : OncePerRequestFilter() {
-    constructor(
-        baseDomain: String,
-        tenantDomainResolver: TenantDomainResolver,
-    ) : this(
-        tenantDomainResolver = tenantDomainResolver,
-        baseDomain = baseDomain,
-    )
-
     override fun doFilterInternal(
         request: HttpServletRequest,
         response: HttpServletResponse,
