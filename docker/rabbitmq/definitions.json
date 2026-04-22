@@ -1,0 +1,89 @@
+{
+  "vhosts": [
+    {
+      "name": "nuru"
+    }
+  ],
+  "permissions": [
+    {
+      "user": "nuru",
+      "vhost": "nuru",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "tkspa.events",
+      "vhost": "nuru",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "tkspa.events.dlx",
+      "vhost": "nuru",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "tkspa.events.notifications",
+      "vhost": "nuru",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "tkspa.events.dlx"
+      }
+    },
+    {
+      "name": "tkspa.events.audit",
+      "vhost": "nuru",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "tkspa.events.dlx"
+      }
+    },
+    {
+      "name": "tkspa.events.deadletter",
+      "vhost": "nuru",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "tkspa.events",
+      "vhost": "nuru",
+      "destination": "tkspa.events.notifications",
+      "destination_type": "queue",
+      "routing_key": "notification.#",
+      "arguments": {}
+    },
+    {
+      "source": "tkspa.events",
+      "vhost": "nuru",
+      "destination": "tkspa.events.audit",
+      "destination_type": "queue",
+      "routing_key": "audit.#",
+      "arguments": {}
+    },
+    {
+      "source": "tkspa.events.dlx",
+      "vhost": "nuru",
+      "destination": "tkspa.events.deadletter",
+      "destination_type": "queue",
+      "routing_key": "#",
+      "arguments": {}
+    }
+  ]
+}

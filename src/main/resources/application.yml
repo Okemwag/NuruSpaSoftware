@@ -35,6 +35,11 @@ management:
       probes:
         enabled: true
       show-details: when_authorized
+      group:
+        readiness:
+          include: readinessState,db,redis,rabbit
+        liveness:
+          include: livenessState,ping
   info:
     env:
       enabled: true

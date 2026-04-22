@@ -90,7 +90,7 @@ jobs:
           cache: maven
 
       - name: Run tests
-        run: ./mvnw -B test
+        run: ./mvnw -B verify
         env:
           SPRING_PROFILES_ACTIVE: ci
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/nuru_test
@@ -124,6 +124,16 @@ jobs:
 
       - name: Package application
         run: ./mvnw -B -DskipTests package
+
+      - name: Generate SBOM
+        run: ./mvnw -B cyclonedx:makeBom
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: |
+            target/classes/META-INF/sbom/application.cdx.json
 
       - name: Build Docker image
         run: docker build -f docker/app/Dockerfile -t tkspa/platform-backend:${{ github.sha }} .

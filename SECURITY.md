@@ -27,4 +27,3 @@ Report security concerns privately to the project owner, Okemwag, with:
 ## Disclosure
 
 Security findings are handled privately until a fix or mitigation is available. Public disclosure requires approval from Okemwag.
-

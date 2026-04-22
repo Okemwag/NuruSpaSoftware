@@ -19,4 +19,3 @@ The transaction writes both business state and an outbox row. A publisher relays
 - Prevents database commit succeeded but event publish failed inconsistency.
 - Adds operational tables and publisher processing.
 - Requires event versioning and retry-safe consumers.
-

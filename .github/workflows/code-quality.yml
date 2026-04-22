@@ -71,3 +71,13 @@ jobs:
 
       - name: Compile gate
         run: ./mvnw -B -DskipTests compile test-compile
+
+      - name: Coverage gate
+        run: ./mvnw -B verify
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jacoco-report
+          path: target/site/jacoco

@@ -12,4 +12,3 @@ This is a private, business-critical backend repository. Contributors are expect
 ## Enforcement
 
 Okemwag is the final authority for repository access and conduct decisions.
-

@@ -122,3 +122,56 @@ jobs:
         if: always()
         with:
           sarif_file: trivy-image.sarif
+
+  sbom:
+    name: SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Generate SBOM
+        run: ./mvnw -B -DskipTests package cyclonedx:makeBom
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-sbom
+          path: |
+            target/classes/META-INF/sbom/application.cdx.json
+
+  dependency-check:
+    name: OWASP Dependency Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Run dependency check
+        run: ./mvnw -B org.owasp:dependency-check-maven:check
+
+      - name: Upload dependency check reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-check
+          path: target/dependency-check-report.*

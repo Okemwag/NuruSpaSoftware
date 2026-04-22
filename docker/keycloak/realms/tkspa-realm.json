@@ -1,0 +1,118 @@
+{
+  "realm": "tkspa",
+  "enabled": true,
+  "displayName": "TK Spa Platform",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "platform_admin",
+        "description": "Platform administrator with cross-tenant operations access."
+      },
+      {
+        "name": "platform_support",
+        "description": "Platform support role for audited tenant support workflows."
+      },
+      {
+        "name": "tenant_owner",
+        "description": "Tenant owner with all tenant branches in scope."
+      },
+      {
+        "name": "branch_manager",
+        "description": "Branch manager with assigned branch scope."
+      },
+      {
+        "name": "receptionist",
+        "description": "Front desk role for booking, check-in, and checkout workflows."
+      },
+      {
+        "name": "stylist",
+        "description": "Service provider role for schedules and service execution."
+      },
+      {
+        "name": "inventory_manager",
+        "description": "Inventory and stock control role."
+      },
+      {
+        "name": "finance_manager",
+        "description": "Payment, refund, cash, payroll, and reconciliation role."
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "tkspa-backend",
+      "name": "TK Spa Backend",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "authorizationServicesEnabled": false,
+      "secret": "local-development-only",
+      "redirectUris": [],
+      "webOrigins": []
+    },
+    {
+      "clientId": "tkspa-local",
+      "name": "TK Spa Local Development Client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8080/*",
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8080",
+        "http://localhost:3000"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "owner@tkspa.local",
+      "email": "owner@tkspa.local",
+      "firstName": "Tenant",
+      "lastName": "Owner",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "tenant_owner"
+      ]
+    },
+    {
+      "username": "admin@tkspa.local",
+      "email": "admin@tkspa.local",
+      "firstName": "Platform",
+      "lastName": "Admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "platform_admin"
+      ]
+    }
+  ]
+}

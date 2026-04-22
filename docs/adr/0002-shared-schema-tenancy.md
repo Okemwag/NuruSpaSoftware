@@ -20,4 +20,3 @@ Tenant-scoped tables must include `tenant_id`. Branch-scoped tables must include
 - Platform-level reporting is easier.
 - Cross-tenant leakage tests and RLS discipline are mandatory.
 - Premium schema-per-tenant isolation can be introduced later for enterprise tenants.
-

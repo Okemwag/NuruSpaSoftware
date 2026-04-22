@@ -47,12 +47,17 @@ make up
 - RabbitMQ AMQP: localhost:5672
 - RabbitMQ UI: http://localhost:15672
 - Keycloak: http://localhost:8081
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
 
 Default local credentials are intentionally simple and must not be used outside development:
 
 - PostgreSQL: `nuru` / `nuru`
 - RabbitMQ: `nuru` / `nuru`
 - Keycloak admin: `admin` / `admin`
+- Keycloak realm: `tkspa`
+- Keycloak local users: `owner@tkspa.local` / `password`, `admin@tkspa.local` / `password`
+- Grafana: `admin` / `admin`
 
 ## Common Commands
 
@@ -63,6 +68,8 @@ make lint
 make test
 make verify
 make check
+make coverage
+make sbom
 make docker-config
 make docker-build
 make down

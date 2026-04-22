@@ -22,5 +22,3 @@ assignees: ""
 
 
 ## Logs or Evidence
-
-

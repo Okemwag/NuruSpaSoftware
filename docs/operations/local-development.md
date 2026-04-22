@@ -21,6 +21,8 @@ make up
 - Health: http://localhost:8080/actuator/health
 - RabbitMQ UI: http://localhost:15672
 - Keycloak: http://localhost:8081
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
 
 ## Local Credentials
 
@@ -29,6 +31,9 @@ Local defaults are intentionally simple and must not be reused outside developme
 - PostgreSQL: `nuru` / `nuru`
 - RabbitMQ: `nuru` / `nuru`
 - Keycloak admin: `admin` / `admin`
+- Keycloak realm: `tkspa`
+- Keycloak local users: `owner@tkspa.local` / `password`, `admin@tkspa.local` / `password`
+- Grafana: `admin` / `admin`
 
 ## Validation
 
@@ -37,4 +42,3 @@ make format
 make verify
 make docker-config
 ```
-

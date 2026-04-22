@@ -32,6 +32,21 @@ verify: ## Run the full Maven verification lifecycle.
 .PHONY: check
 check: lint test docker-config ## Run the standard local quality gate.
 
+.PHONY: coverage
+coverage: ## Generate JaCoCo coverage report.
+	$(MVNW) test jacoco:report
+
+.PHONY: sbom
+sbom: ## Generate CycloneDX SBOM files.
+	$(MVNW) -DskipTests package cyclonedx:makeBom
+
+.PHONY: dependency-check
+dependency-check: ## Run OWASP dependency vulnerability scan.
+	$(MVNW) org.owasp:dependency-check-maven:check
+
+.PHONY: security-local
+security-local: dependency-check sbom ## Run local security-oriented checks.
+
 .PHONY: package
 package: ## Build the application jar without running tests.
 	$(MVNW) -DskipTests package
@@ -47,6 +62,10 @@ docker-config: ## Validate the Docker Compose configuration.
 .PHONY: up
 up: setup ## Start infrastructure services.
 	$(COMPOSE) up -d postgres redis rabbitmq keycloak
+
+.PHONY: up-observe
+up-observe: setup ## Start observability services.
+	$(COMPOSE) up -d prometheus grafana
 
 .PHONY: up-app
 up-app: setup ## Start infrastructure and the application container.

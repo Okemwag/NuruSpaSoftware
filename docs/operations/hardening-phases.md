@@ -10,19 +10,19 @@
 
 ## Phase 2: Automated Quality and Security Gates
 
-- JaCoCo coverage gate.
-- Detekt or equivalent Kotlin static analysis.
-- SBOM generation.
-- Dependency vulnerability scanning.
-- Container and filesystem scanning.
-- CI workflow refinement.
+- JaCoCo coverage gate: configured in Maven `verify`.
+- Ktlint formatting gate: configured through Spotless.
+- SBOM generation: configured through CycloneDX Maven plugin.
+- Dependency vulnerability scanning: available through OWASP Dependency Check.
+- Container and filesystem scanning: configured through Trivy in GitHub Actions.
+- CI workflow refinement: build, quality, and security workflows are separated.
 
 ## Phase 3: Runtime Infrastructure
 
-- Keycloak realm import.
-- RabbitMQ topology bootstrap.
-- App readiness and liveness hardening.
-- Prometheus/Grafana/Loki/Tempo or OpenTelemetry local stack.
+- Keycloak realm import: configured for local development.
+- RabbitMQ topology bootstrap: configured for event, audit, notification, and dead-letter queues.
+- App readiness and liveness hardening: actuator health groups configured.
+- Prometheus/Grafana local stack: configured in Docker Compose.
 - Docker image build and run validation.
 
 ## Phase 4: Platform Data Foundation
@@ -33,4 +33,3 @@
 - Audit baseline.
 - RLS migration strategy.
 - Testcontainers integration tests for Postgres, Redis, and RabbitMQ.
-

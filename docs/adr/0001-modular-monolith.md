@@ -22,4 +22,3 @@ Modules communicate through application services, stable contracts, and domain e
 - Easier local development and end-to-end testing.
 - Stronger transactional consistency for booking, payments, stock, and audit flows.
 - Future extraction remains possible when there is a concrete scale, isolation, or team boundary reason.
-

@@ -78,6 +78,11 @@ services:
       RABBITMQ_DEFAULT_USER: nuru
       RABBITMQ_DEFAULT_PASS: nuru
       RABBITMQ_DEFAULT_VHOST: nuru
+    configs:
+      - source: rabbitmq_conf
+        target: /etc/rabbitmq/rabbitmq.conf
+      - source: rabbitmq_definitions
+        target: /etc/rabbitmq/definitions.json
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -93,7 +98,7 @@ services:
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.2
-    command: ["start-dev", "--http-port=8080"]
+    command: ["start-dev", "--http-port=8080", "--import-realm"]
     depends_on:
       postgres:
         condition: service_healthy
@@ -108,6 +113,36 @@ services:
       KC_METRICS_ENABLED: "true"
     ports:
       - "8081:8080"
+    volumes:
+      - ./docker/keycloak/realms/tkspa-realm.json:/opt/keycloak/data/import/tkspa-realm.json:ro
+    networks:
+      - nuru
+
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - nuru
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
     networks:
       - nuru
 
@@ -115,7 +150,15 @@ volumes:
   postgres-data:
   redis-data:
   rabbitmq-data:
+  prometheus-data:
+  grafana-data:
 
 networks:
   nuru:
     driver: bridge
+
+configs:
+  rabbitmq_conf:
+    file: ./docker/rabbitmq/rabbitmq.conf
+  rabbitmq_definitions:
+    file: ./docker/rabbitmq/definitions.json
