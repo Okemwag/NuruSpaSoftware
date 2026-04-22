@@ -27,9 +27,9 @@
 
 ## Phase 4: Platform Data Foundation
 
-- Tenant context resolver.
-- Request tenant filter.
-- Outbox schema and publisher baseline.
-- Audit baseline.
-- RLS migration strategy.
+- Tenant context resolver: initial host/subdomain parser configured.
+- Request tenant filter: initial request-scoped tenant context configured.
+- Outbox schema and publisher baseline: outbox schema configured; publisher implementation remains pending.
+- Audit baseline: audit table configured.
+- RLS migration strategy: initial tenant-scoped branch policy configured.
 - Testcontainers integration tests for Postgres, Redis, and RabbitMQ.

@@ -1,0 +1,22 @@
+/*
+ * Copyright (c) 2026 Okemwag.
+ *
+ * This source code is proprietary and confidential.
+ * Unauthorized copying, distribution, modification, disclosure, or use of this
+ * file, via any medium, is strictly prohibited without prior written permission.
+ *
+ * Project: TK Spa Platform
+ * Author: Okemwag
+ */
+
+package com.tkspa.platform.tenant
+
+import java.util.UUID
+
+data class TenantDomain(
+    val tenantId: UUID,
+    val tenantSlug: String,
+    val host: String,
+    val domainType: String,
+    val status: String,
+)
