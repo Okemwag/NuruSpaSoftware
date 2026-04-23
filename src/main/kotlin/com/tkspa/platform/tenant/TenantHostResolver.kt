@@ -45,6 +45,22 @@ object TenantHostResolver {
         return subdomain
     }
 
+    fun isPlatformHost(
+        hostHeader: String?,
+        baseDomain: String,
+    ): Boolean {
+        val host = normalizedHost(hostHeader)
+        val normalizedBaseDomain = baseDomain.lowercase().trim().removePrefix(".")
+        if (host == normalizedBaseDomain) {
+            return true
+        }
+        val suffix = ".$normalizedBaseDomain"
+        if (!host.endsWith(suffix)) {
+            return false
+        }
+        return host.removeSuffix(suffix) in reservedSubdomains
+    }
+
     fun normalizedHost(hostHeader: String?): String =
         hostHeader
             ?.substringBefore(':')

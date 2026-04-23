@@ -12,5 +12,5 @@
 package com.tkspa.platform.tenant
 
 interface TenantDomainRepository {
-    fun findActiveByHost(host: String): TenantDomain?
+    fun findByHost(host: String): TenantDomain?
 }

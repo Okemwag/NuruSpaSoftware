@@ -18,4 +18,6 @@ data class TenantContext(
     val tenantId: UUID?,
     val tenantSlug: String?,
     val domainStatus: String?,
+    val tenantStatus: String?,
+    val resolutionState: String?,
 )

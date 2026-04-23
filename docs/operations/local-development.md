@@ -19,6 +19,8 @@ make up
 - App: http://localhost:8080
 - Platform status: http://localhost:8080/api/v1/platform/status
 - Health: http://localhost:8080/actuator/health
+- PostgreSQL: localhost:5438
+- Redis: localhost:6380
 - RabbitMQ UI: http://localhost:15672
 - Keycloak: http://localhost:8081
 - Prometheus: http://localhost:9090

@@ -31,10 +31,11 @@ class TenantContextFilterTests {
                     TenantDomainResolver(
                         tenantDomainRepository =
                             object : TenantDomainRepository {
-                                override fun findActiveByHost(host: String): TenantDomain? =
+                                override fun findByHost(host: String): TenantDomain? =
                                     TenantDomain(
                                         tenantId = tenantId,
                                         tenantSlug = "glowspa",
+                                        tenantStatus = "trialing",
                                         host = host,
                                         domainType = "platform_subdomain",
                                         status = "active",
@@ -57,6 +58,8 @@ class TenantContextFilterTests {
                 assertEquals(tenantId, context?.tenantId)
                 assertEquals("glowspa", context?.tenantSlug)
                 assertEquals("active", context?.domainStatus)
+                assertEquals("trialing", context?.tenantStatus)
+                assertEquals("ACTIVE", context?.resolutionState)
             },
         )
 

@@ -25,8 +25,3 @@ class PlatformController {
             status = "ok",
         )
 }
-
-data class PlatformStatusResponse(
-    val service: String,
-    val status: String,
-)

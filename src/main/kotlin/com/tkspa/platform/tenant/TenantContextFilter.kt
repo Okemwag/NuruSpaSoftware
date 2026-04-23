@@ -32,15 +32,16 @@ class TenantContextFilter(
         filterChain: FilterChain,
     ) {
         val host = request.getHeader("Host").orEmpty()
-        val tenantDomain = tenantDomainResolver.resolve(host)
-        val tenantSlug = tenantDomain?.tenantSlug ?: TenantHostResolver.resolveTenantSlug(host, baseDomain)
+        val resolution = tenantDomainResolver.resolve(host, baseDomain)
 
         TenantContextHolder.set(
             TenantContext(
                 host = host,
-                tenantId = tenantDomain?.tenantId,
-                tenantSlug = tenantSlug,
-                domainStatus = tenantDomain?.status,
+                tenantId = resolution.tenantId,
+                tenantSlug = resolution.tenantSlug,
+                domainStatus = resolution.domainStatus,
+                tenantStatus = resolution.tenantStatus,
+                resolutionState = resolution.state.name,
             ),
         )
 

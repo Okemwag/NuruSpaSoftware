@@ -1,4 +1,14 @@
 {
+  "users": [
+    {
+      "name": "nuru",
+      "password_hash": "8c7hDgG3tlSbfmhO/UORdJhFYbA9ztLRNSkVxI3LoMVlFz6a",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "administrator"
+      ]
+    }
+  ],
   "vhosts": [
     {
       "name": "nuru"

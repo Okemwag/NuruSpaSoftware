@@ -26,3 +26,22 @@ interface TenantBrandingRepository {
 
     fun findByTenantId(tenantId: UUID): TenantBrandingRecord?
 }
+
+interface TenantProvisioningRequestRepository {
+    fun createProcessing(
+        idempotencyKey: String,
+        requestFingerprint: String,
+    ): TenantProvisioningRequestRecord
+
+    fun findByIdempotencyKeyForUpdate(idempotencyKey: String): TenantProvisioningRequestRecord?
+
+    fun markCompleted(
+        idempotencyKey: String,
+        tenantId: UUID,
+    ): TenantProvisioningRequestRecord
+
+    fun markFailed(
+        idempotencyKey: String,
+        errorCode: String,
+    ): TenantProvisioningRequestRecord
+}

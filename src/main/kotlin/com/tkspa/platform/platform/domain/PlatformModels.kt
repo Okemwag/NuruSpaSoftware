@@ -13,6 +13,7 @@ package com.tkspa.platform.platform.domain
 
 import com.tkspa.platform.common.domain.DomainValidation
 import com.tkspa.platform.tenant.domain.TenantStatus
+import java.time.Instant
 import java.util.UUID
 
 object TenantDomainType {
@@ -77,5 +78,31 @@ data class TenantBrandingRecord(
                 "primaryColor must be a 6-character hex color."
             }
         }
+    }
+}
+
+object TenantProvisioningRequestStatus {
+    const val PROCESSING = "processing"
+    const val COMPLETED = "completed"
+    const val FAILED = "failed"
+
+    val all = setOf(PROCESSING, COMPLETED, FAILED)
+}
+
+data class TenantProvisioningRequestRecord(
+    override val id: UUID,
+    override val idempotencyKey: String,
+    override val requestFingerprint: String,
+    override val status: String,
+    override val tenantId: UUID?,
+    override val errorCode: String?,
+    override val createdAt: Instant,
+    override val updatedAt: Instant,
+) : TenantProvisioningRequest {
+    init {
+        DomainValidation.requireNotBlank(idempotencyKey, "idempotencyKey")
+        DomainValidation.requireNotBlank(requestFingerprint, "requestFingerprint")
+        DomainValidation.requireOneOf(status, TenantProvisioningRequestStatus.all, "status")
+        require(idempotencyKey.length <= 128) { "idempotencyKey cannot exceed 128 characters." }
     }
 }

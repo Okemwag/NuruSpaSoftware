@@ -14,7 +14,6 @@ package com.tkspa.platform.tenant
 import java.util.UUID
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 
 class TenantDomainResolverTests {
     @Test
@@ -24,12 +23,13 @@ class TenantDomainResolverTests {
             TenantDomainResolver(
                 tenantDomainRepository =
                     object : TenantDomainRepository {
-                        override fun findActiveByHost(host: String): TenantDomain? {
+                        override fun findByHost(host: String): TenantDomain? {
                             assertEquals("glowspa.tkspa.com", host)
 
                             return TenantDomain(
                                 tenantId = tenantId,
                                 tenantSlug = "glowspa",
+                                tenantStatus = "trialing",
                                 host = host,
                                 domainType = "platform_subdomain",
                                 status = "active",
@@ -38,23 +38,89 @@ class TenantDomainResolverTests {
                     },
             )
 
-        val domain = resolver.resolve("GLOWSPA.tkspa.com:8080")
+        val resolution = resolver.resolve("GLOWSPA.tkspa.com:8080", "tkspa.com")
 
-        assertEquals(tenantId, domain?.tenantId)
-        assertEquals("glowspa", domain?.tenantSlug)
+        assertEquals(TenantResolutionState.ACTIVE, resolution.state)
+        assertEquals(tenantId, resolution.tenantId)
+        assertEquals("glowspa", resolution.tenantSlug)
     }
 
     @Test
-    fun ignoresBlankHosts() {
+    fun resolvesPlatformHostWithoutRepositoryLookup() {
         val resolver =
             TenantDomainResolver(
                 tenantDomainRepository =
                     object : TenantDomainRepository {
-                        override fun findActiveByHost(host: String): TenantDomain? = error("Repository should not be called")
+                        override fun findByHost(host: String): TenantDomain? = error("Repository should not be called")
                     },
             )
 
-        assertNull(resolver.resolve(null))
-        assertNull(resolver.resolve(""))
+        val resolution = resolver.resolve("app.tkspa.com", "tkspa.com")
+
+        assertEquals(TenantHostKind.PLATFORM, resolution.kind)
+        assertEquals(TenantResolutionState.PLATFORM_HOST, resolution.state)
+    }
+
+    @Test
+    fun resolvesUnknownTenantSubdomain() {
+        val resolver =
+            TenantDomainResolver(
+                tenantDomainRepository =
+                    object : TenantDomainRepository {
+                        override fun findByHost(host: String): TenantDomain? = null
+                    },
+            )
+
+        val resolution = resolver.resolve("missing.tkspa.com", "tkspa.com")
+
+        assertEquals(TenantHostKind.TENANT, resolution.kind)
+        assertEquals(TenantResolutionState.UNKNOWN_HOST, resolution.state)
+    }
+
+    @Test
+    fun exposesSuspendedTenantState() {
+        val resolver =
+            TenantDomainResolver(
+                tenantDomainRepository =
+                    object : TenantDomainRepository {
+                        override fun findByHost(host: String): TenantDomain? =
+                            TenantDomain(
+                                tenantId = UUID.fromString("9f1f578c-6333-4976-87af-79761d26f3c8"),
+                                tenantSlug = "glowspa",
+                                tenantStatus = "suspended",
+                                host = host,
+                                domainType = "platform_subdomain",
+                                status = "active",
+                            )
+                    },
+            )
+
+        val resolution = resolver.resolve("glowspa.tkspa.com", "tkspa.com")
+
+        assertEquals(TenantResolutionState.TENANT_SUSPENDED, resolution.state)
+    }
+
+    @Test
+    fun exposesPendingCustomDomainState() {
+        val resolver =
+            TenantDomainResolver(
+                tenantDomainRepository =
+                    object : TenantDomainRepository {
+                        override fun findByHost(host: String): TenantDomain? =
+                            TenantDomain(
+                                tenantId = UUID.fromString("9f1f578c-6333-4976-87af-79761d26f3c8"),
+                                tenantSlug = "glowspa",
+                                tenantStatus = "trialing",
+                                host = host,
+                                domainType = "custom_domain",
+                                status = "pending_verification",
+                            )
+                    },
+            )
+
+        val resolution = resolver.resolve("app.glowspa.co.ke", "tkspa.com")
+
+        assertEquals(TenantHostKind.CUSTOM_DOMAIN, resolution.kind)
+        assertEquals(TenantResolutionState.DOMAIN_PENDING_VERIFICATION, resolution.state)
     }
 }

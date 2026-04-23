@@ -16,7 +16,40 @@ import java.util.UUID
 data class TenantDomain(
     val tenantId: UUID,
     val tenantSlug: String,
+    val tenantStatus: String,
     val host: String,
     val domainType: String,
     val status: String,
 )
+
+enum class TenantHostKind {
+    PLATFORM,
+    TENANT,
+    CUSTOM_DOMAIN,
+    UNKNOWN,
+}
+
+enum class TenantResolutionState {
+    PLATFORM_HOST,
+    ACTIVE,
+    UNKNOWN_HOST,
+    DOMAIN_PENDING_VERIFICATION,
+    DOMAIN_VERIFIED_INACTIVE,
+    DOMAIN_SUSPENDED,
+    DOMAIN_ARCHIVED,
+    TENANT_SUSPENDED,
+    TENANT_ARCHIVED,
+    TENANT_INACTIVE,
+}
+
+data class TenantResolution(
+    val host: String,
+    val kind: TenantHostKind,
+    val state: TenantResolutionState,
+    val tenantDomain: TenantDomain?,
+) {
+    val tenantId: UUID? get() = tenantDomain?.tenantId
+    val tenantSlug: String? get() = tenantDomain?.tenantSlug
+    val domainStatus: String? get() = tenantDomain?.status
+    val tenantStatus: String? get() = tenantDomain?.tenantStatus
+}

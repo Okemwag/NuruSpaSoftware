@@ -42,8 +42,8 @@ make up
 - App: http://localhost:8080
 - Platform status: http://localhost:8080/api/v1/platform/status
 - Actuator health: http://localhost:8080/actuator/health
-- PostgreSQL: localhost:5432
-- Redis: localhost:6379
+- PostgreSQL: localhost:5438
+- Redis: localhost:6380
 - RabbitMQ AMQP: localhost:5672
 - RabbitMQ UI: http://localhost:15672
 - Keycloak: http://localhost:8081

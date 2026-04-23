@@ -13,6 +13,7 @@ package com.tkspa.platform.platform.domain
 
 import com.tkspa.platform.common.domain.Identified
 import com.tkspa.platform.common.domain.LifecycleRecord
+import java.time.Instant
 import java.util.UUID
 
 interface PlatformTenant :
@@ -37,4 +38,15 @@ interface TenantBranding : Identified {
     val logoUrl: String?
     val primaryColor: String?
     val receiptFooter: String?
+}
+
+interface TenantProvisioningRequest :
+    Identified,
+    LifecycleRecord {
+    val idempotencyKey: String
+    val requestFingerprint: String
+    val tenantId: UUID?
+    val errorCode: String?
+    val createdAt: Instant
+    val updatedAt: Instant
 }

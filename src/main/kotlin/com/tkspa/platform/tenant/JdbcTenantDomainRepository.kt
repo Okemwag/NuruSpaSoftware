@@ -19,21 +19,20 @@ import java.sql.ResultSet
 class JdbcTenantDomainRepository(
     private val jdbcTemplate: JdbcTemplate,
 ) : TenantDomainRepository {
-    override fun findActiveByHost(host: String): TenantDomain? =
+    override fun findByHost(host: String): TenantDomain? =
         jdbcTemplate
             .query(
                 """
                 SELECT
                     t.id AS tenant_id,
                     t.slug AS tenant_slug,
+                    t.status AS tenant_status,
                     d.host AS host,
                     d.domain_type AS domain_type,
                     d.status AS domain_status
                 FROM platform_tenant_domains d
                 JOIN platform_tenants t ON t.id = d.tenant_id
                 WHERE lower(d.host) = lower(?)
-                  AND d.status = 'active'
-                  AND t.status IN ('trialing', 'active')
                 LIMIT 1
                 """.trimIndent(),
                 { rs, _ -> rs.toTenantDomain() },
@@ -44,6 +43,7 @@ class JdbcTenantDomainRepository(
         TenantDomain(
             tenantId = getObject("tenant_id", java.util.UUID::class.java),
             tenantSlug = getString("tenant_slug"),
+            tenantStatus = getString("tenant_status"),
             host = getString("host"),
             domainType = getString("domain_type"),
             status = getString("domain_status"),

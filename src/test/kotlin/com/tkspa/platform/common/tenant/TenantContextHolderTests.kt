@@ -26,6 +26,8 @@ class TenantContextHolderTests {
                 tenantId = tenantId,
                 tenantSlug = "glowspa",
                 domainStatus = "active",
+                tenantStatus = "trialing",
+                resolutionState = "ACTIVE",
             )
 
         TenantContextHolder.set(context)

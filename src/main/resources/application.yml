@@ -1,14 +1,17 @@
 spring:
   application:
     name: tkspa-platform
+  autoconfigure:
+    exclude:
+      - org.springframework.modulith.events.config.EventPublicationAutoConfiguration
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/nuru}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5438/nuru}
     username: ${SPRING_DATASOURCE_USERNAME:nuru}
     password: ${SPRING_DATASOURCE_PASSWORD:nuru}
   data:
     redis:
       host: ${SPRING_DATA_REDIS_HOST:localhost}
-      port: ${SPRING_DATA_REDIS_PORT:6379}
+      port: ${SPRING_DATA_REDIS_PORT:6380}
   rabbitmq:
     host: ${SPRING_RABBITMQ_HOST:localhost}
     port: ${SPRING_RABBITMQ_PORT:5672}
@@ -24,6 +27,9 @@ spring:
 tkspa:
   platform:
     base-domain: ${TKSPA_BASE_DOMAIN:tkspa.com}
+  outbox:
+    exchange: ${TKSPA_OUTBOX_EXCHANGE:tkspa.events}
+    publish-delay-ms: ${TKSPA_OUTBOX_PUBLISH_DELAY_MS:5000}
 
 server:
   port: ${SERVER_PORT:8080}
