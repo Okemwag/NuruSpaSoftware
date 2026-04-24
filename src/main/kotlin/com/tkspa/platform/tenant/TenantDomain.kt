@@ -52,4 +52,9 @@ data class TenantResolution(
     val tenantSlug: String? get() = tenantDomain?.tenantSlug
     val domainStatus: String? get() = tenantDomain?.status
     val tenantStatus: String? get() = tenantDomain?.tenantStatus
+
+    fun isTenantRoutable(): Boolean = state == TenantResolutionState.ACTIVE
+
+    fun shouldBlockTenantRequest(): Boolean =
+        kind in setOf(TenantHostKind.TENANT, TenantHostKind.CUSTOM_DOMAIN) && !isTenantRoutable()
 }

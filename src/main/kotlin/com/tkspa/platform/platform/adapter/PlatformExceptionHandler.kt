@@ -11,6 +11,11 @@
 
 package com.tkspa.platform.platform.adapter
 
+import com.tkspa.platform.identity.application.IdentityBranchNotFoundException
+import com.tkspa.platform.identity.application.IdentityException
+import com.tkspa.platform.identity.application.IdentityRoleNotFoundException
+import com.tkspa.platform.identity.application.IdentityTenantNotFoundException
+import com.tkspa.platform.identity.application.IdentityUserNotFoundException
 import com.tkspa.platform.platform.application.IdempotencyKeyConflictException
 import com.tkspa.platform.platform.application.ReservedTenantSlugException
 import com.tkspa.platform.platform.application.TenantHostAlreadyExistsException
@@ -31,6 +36,12 @@ class PlatformExceptionHandler {
         ResponseEntity
             .status(exception.status())
             .body(ApiErrorResponse(code = exception.code, message = exception.message ?: exception.code))
+
+    @ExceptionHandler(IdentityException::class)
+    fun handleIdentityException(exception: IdentityException): ResponseEntity<ApiErrorResponse> =
+        ResponseEntity
+            .status(exception.status())
+            .body(ApiErrorResponse(code = exception.code, message = exception.message))
 
     @ExceptionHandler(MissingRequestHeaderException::class)
     fun handleMissingHeader(exception: MissingRequestHeaderException): ResponseEntity<ApiErrorResponse> =
@@ -53,5 +64,13 @@ class PlatformExceptionHandler {
             is IdempotencyKeyConflictException -> HttpStatus.CONFLICT
             is TenantProvisioningInProgressException -> HttpStatus.CONFLICT
             else -> HttpStatus.CONFLICT
+        }
+
+    private fun IdentityException.status(): HttpStatus =
+        when (this) {
+            is IdentityTenantNotFoundException -> HttpStatus.NOT_FOUND
+            is IdentityUserNotFoundException -> HttpStatus.NOT_FOUND
+            is IdentityRoleNotFoundException -> HttpStatus.UNPROCESSABLE_ENTITY
+            is IdentityBranchNotFoundException -> HttpStatus.UNPROCESSABLE_ENTITY
         }
 }

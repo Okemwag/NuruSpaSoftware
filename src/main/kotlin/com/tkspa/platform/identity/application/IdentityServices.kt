@@ -21,6 +21,8 @@ import com.tkspa.platform.identity.domain.UserAccountStatus
 import com.tkspa.platform.identity.domain.UserRoleAssignment
 import com.tkspa.platform.identity.domain.UserRoleAssignmentRecord
 import com.tkspa.platform.identity.domain.UserRoleAssignmentRepository
+import com.tkspa.platform.tenant.domain.BranchRepository
+import com.tkspa.platform.tenant.domain.TenantRepository
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.time.Instant
@@ -31,6 +33,8 @@ class IdentityApplicationService(
     private val userAccountRepository: UserAccountRepository,
     private val roleRepository: RoleRepository,
     private val userRoleAssignmentRepository: UserRoleAssignmentRepository,
+    private val tenantRepository: TenantRepository,
+    private val branchRepository: BranchRepository,
 ) : UserAccountManagementUseCase,
     RoleManagementUseCase,
     AccessManagementUseCase {
@@ -60,8 +64,10 @@ class IdentityApplicationService(
     override fun findByEmail(email: String): UserAccount? = userAccountRepository.findByEmail(email.trim().lowercase())
 
     @Transactional
-    override fun seedTenantRoles(command: SeedTenantRolesCommand): List<Role> =
-        defaultTenantRoles.map { (code, name) ->
+    override fun seedTenantRoles(command: SeedTenantRolesCommand): List<Role> {
+        tenantRepository.findById(command.tenantId) ?: throw IdentityTenantNotFoundException(command.tenantId)
+
+        return defaultTenantRoles.map { (code, name) ->
             roleRepository.save(
                 RoleRecord(
                     id = UUID.randomUUID(),
@@ -71,15 +77,26 @@ class IdentityApplicationService(
                 ),
             )
         }
+    }
 
     override fun listRoles(tenantId: UUID): List<Role> = roleRepository.findByTenantId(tenantId)
 
     @Transactional
     override fun assignRole(command: AssignRoleCommand): UserRoleAssignment {
-        userAccountRepository.findById(command.userId) ?: throw IllegalArgumentException("User '${command.userId}' was not found.")
+        tenantRepository.findById(command.tenantId) ?: throw IdentityTenantNotFoundException(command.tenantId)
+        userAccountRepository.findById(command.userId) ?: throw IdentityUserNotFoundException(command.userId)
         val role =
             roleRepository.findByTenantIdAndCode(command.tenantId, command.roleCode)
-                ?: throw IllegalArgumentException("Role '${command.roleCode}' was not found for tenant '${command.tenantId}'.")
+                ?: throw IdentityRoleNotFoundException(command.roleCode, command.tenantId)
+
+        command.branchId?.let { branchId ->
+            branchRepository.findById(command.tenantId, branchId)
+                ?: throw IdentityBranchNotFoundException(branchId, command.tenantId)
+        }
+
+        userRoleAssignmentRepository.findActive(command.tenantId, command.userId, role.id, command.branchId)?.let {
+            return it
+        }
 
         return userRoleAssignmentRepository.save(
             UserRoleAssignmentRecord(

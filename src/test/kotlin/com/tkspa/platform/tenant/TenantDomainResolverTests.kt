@@ -123,4 +123,69 @@ class TenantDomainResolverTests {
         assertEquals(TenantHostKind.CUSTOM_DOMAIN, resolution.kind)
         assertEquals(TenantResolutionState.DOMAIN_PENDING_VERIFICATION, resolution.state)
     }
+
+    @Test
+    fun exposesSuspendedDomainState() {
+        val resolution = resolverForDomain(domainStatus = "suspended").resolve("glowspa.tkspa.com", "tkspa.com")
+
+        assertEquals(TenantResolutionState.DOMAIN_SUSPENDED, resolution.state)
+    }
+
+    @Test
+    fun exposesArchivedDomainState() {
+        val resolution = resolverForDomain(domainStatus = "archived").resolve("glowspa.tkspa.com", "tkspa.com")
+
+        assertEquals(TenantResolutionState.DOMAIN_ARCHIVED, resolution.state)
+    }
+
+    @Test
+    fun exposesVerifiedButInactiveDomainState() {
+        val resolution = resolverForDomain(domainStatus = "verified").resolve("glowspa.tkspa.com", "tkspa.com")
+
+        assertEquals(TenantResolutionState.DOMAIN_VERIFIED_INACTIVE, resolution.state)
+    }
+
+    @Test
+    fun exposesArchivedTenantState() {
+        val resolution = resolverForDomain(tenantStatus = "archived").resolve("glowspa.tkspa.com", "tkspa.com")
+
+        assertEquals(TenantResolutionState.TENANT_ARCHIVED, resolution.state)
+    }
+
+    @Test
+    fun exposesInactiveTenantState() {
+        val resolution = resolverForDomain(tenantStatus = "canceled").resolve("glowspa.tkspa.com", "tkspa.com")
+
+        assertEquals(TenantResolutionState.TENANT_INACTIVE, resolution.state)
+    }
+
+    @Test
+    fun resolvesActiveCustomDomain() {
+        val resolution =
+            resolverForDomain(domainType = "custom_domain")
+                .resolve("app.glowspa.co.ke", "tkspa.com")
+
+        assertEquals(TenantHostKind.CUSTOM_DOMAIN, resolution.kind)
+        assertEquals(TenantResolutionState.ACTIVE, resolution.state)
+    }
+
+    private fun resolverForDomain(
+        tenantStatus: String = "trialing",
+        domainStatus: String = "active",
+        domainType: String = "platform_subdomain",
+    ): TenantDomainResolver =
+        TenantDomainResolver(
+            tenantDomainRepository =
+                object : TenantDomainRepository {
+                    override fun findByHost(host: String): TenantDomain? =
+                        TenantDomain(
+                            tenantId = UUID.fromString("9f1f578c-6333-4976-87af-79761d26f3c8"),
+                            tenantSlug = "glowspa",
+                            tenantStatus = tenantStatus,
+                            host = host,
+                            domainType = domainType,
+                            status = domainStatus,
+                        )
+                },
+        )
 }
