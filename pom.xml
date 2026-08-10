@@ -38,7 +38,7 @@
 		<spotless.version>3.5.1</spotless.version>
 		<jacoco.version>0.8.12</jacoco.version>
 		<cyclonedx.version>2.9.1</cyclonedx.version>
-		<dependency-check.version>12.2.2</dependency-check.version>
+		<dependency-check.version>13.0.0</dependency-check.version>
 	</properties>
 	<dependencies>
 		<dependency>
