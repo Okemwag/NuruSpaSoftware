@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jdk-alpine AS build
+FROM eclipse-temurin:24-jdk-alpine AS build
 
 WORKDIR /workspace
 
@@ -9,7 +9,7 @@ RUN ./mvnw -B -q -DskipTests dependency:go-offline
 COPY src src
 RUN ./mvnw -B -DskipTests package
 
-FROM eclipse-temurin:21-jre-alpine AS runtime
+FROM eclipse-temurin:24-jre-alpine AS runtime
 
 RUN addgroup -S nuru && adduser -S nuru -G nuru
 
