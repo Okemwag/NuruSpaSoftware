@@ -36,12 +36,12 @@ jobs:
           config_file: .yamllint.yml
 
       - name: Lint app Dockerfile
-        uses: hadolint/hadolint-action@v3.1.0
+        uses: hadolint/hadolint-action@v3.3.0
         with:
           dockerfile: docker/app/Dockerfile
 
       - name: Lint Postgres Dockerfile
-        uses: hadolint/hadolint-action@v3.1.0
+        uses: hadolint/hadolint-action@v3.3.0
         with:
           dockerfile: docker/postgres/Dockerfile
 
